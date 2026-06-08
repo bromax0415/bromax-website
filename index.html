@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BROMAX — Men's Performance Care</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #07090d;
+      --bg2: #0c0f16;
+      --bg3: #111520;
+      --blue: #5b9fd6;
+      --blue-dim: rgba(91,159,214,0.15);
+      --blue-faint: rgba(91,159,214,0.06);
+      --silver: #c8d8ee;
+      --silver-dim: #7a9ab8;
+      --silver-muted: #3a5a78;
+      --border: rgba(160,185,220,0.1);
+      --border-blue: rgba(91,159,214,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--silver);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(7,9,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.15em;
+      color: var(--silver);
+      text-decoration: none;
+    }
+    .logo span { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--silver); }
+
+    .nav-cta {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      border: 0.5px solid var(--border-blue);
+      padding: 8px 20px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--blue-dim); }
+
+    /* ─── TICKER ─── */
+    .ticker {
+      margin-top: 64px;
+      background: var(--bg2);
+      border-bottom: 0.5px solid var(--border);
+      overflow: hidden;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 22s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 32px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .ticker-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--blue); opacity: 0.5; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(91,159,214,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-blue), transparent);
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px; height: 0.5px;
+      background: var(--blue);
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 8vw, 110px);
+      line-height: 0.92;
+      letter-spacing: 0.04em;
+      color: var(--silver);
+      margin-bottom: 28px;
+    }
+    .hero-title .line-accent { color: var(--blue); }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--silver-dim);
+      line-height: 1.7;
+      max-width: 400px;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .hero-btns { display: flex; gap: 14px; }
+
+    .btn-primary {
+      padding: 13px 32px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-ghost {
+      padding: 13px 32px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--silver-dim);
+      border: 0.5px solid var(--border-blue);
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--silver); border-color: rgba(91,159,214,0.5); }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-visual {
+      width: 340px;
+      height: 420px;
+      border: 0.5px solid var(--border-blue);
+      border-radius: 8px;
+      background: linear-gradient(145deg, var(--bg3), var(--bg2));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%; transform: translateX(-50%);
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(91,159,214,0.12) 0%, transparent 70%);
+    }
+    .hero-product-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px;
+      letter-spacing: 0.06em;
+      color: rgba(91,159,214,0.12);
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .hero-product-icon {
+      font-size: 80px;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 30px rgba(91,159,214,0.3));
+    }
+    .hero-product-tag {
+      margin-top: 16px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-dim);
+      padding: 5px 14px;
+      border-radius: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stats {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stat-pill {
+      background: var(--bg2);
+      border: 0.5px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 16px;
+      text-align: right;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--blue);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--silver-muted);
+      margin-top: 2px;
+    }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      padding: 96px 48px;
+      border-top: 0.5px solid var(--border);
+    }
+
+    .section-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 20px; height: 0.5px;
+      background: var(--blue);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 4vw, 56px);
+      letter-spacing: 0.05em;
+      color: var(--silver);
+      line-height: 1;
+      margin-bottom: 48px;
+    }
+
+    /* ─── BRAND STORY ─── */
+    #brand {
+      background: var(--bg2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .brand-body {
+      font-size: 15px;
+      color: var(--silver-dim);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+    .brand-body p + p { margin-top: 20px; }
+    .brand-highlight {
+      font-size: 18px;
+      color: var(--silver);
+      font-weight: 400;
+      border-left: 2px solid var(--blue);
+      padding-left: 20px;
+      margin: 28px 0;
+      line-height: 1.6;
+    }
+
+    .brand-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .value-card {
+      background: var(--bg3);
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 20px;
+      transition: border-color 0.2s;
+    }
+    .value-card:hover { border-color: var(--border-blue); }
+    .value-icon {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .value-name {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--silver);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .value-desc {
+      font-size: 12px;
+      color: var(--silver-muted);
+      line-height: 1.5;
+    }
+
+    /* ─── SHOP ─── */
+    #shop {}
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .product-card {
+      background: var(--bg2);
+      border: 0.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      border-color: var(--border-blue);
+      transform: translateY(-4px);
+    }
+    .product-img {
+      height: 220px;
+      background: linear-gradient(145deg, var(--bg3), #0a1525);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img::after {
+      content: 'BROMAX';
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: rgba(91,159,214,0.2);
+    }
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--blue-dim);
+      color: var(--blue);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .product-info { padding: 20px; }
+    .product-name {
+      font-size: 15px;
+      color: var(--silver);
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+    .product-sub {
+      font-size: 12px;
+      color: var(--silver-muted);
+      margin-bottom: 14px;
+    }
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .product-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      color: var(--blue);
+      letter-spacing: 0.05em;
+    }
+    .product-btn {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+      border: 0.5px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .product-btn:hover { color: var(--silver); border-color: var(--border-blue); }
+
+    .shop-note {
+      margin-top: 36px;
+      padding: 20px 28px;
+      background: var(--blue-faint);
+      border: 0.5px solid var(--border-blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--silver-dim);
+    }
+    .shop-note-icon { font-size: 20px; }
+    .shop-note a { color: var(--blue); text-decoration: none; }
+    .shop-note a:hover { text-decoration: underline; }
+
+    /* ─── COMMUNITY ─── */
+    #community { background: var(--bg2); }
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .review-card {
+      background: var(--bg3);
+      border: 0.5px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+    .review-card:hover { border-color: var(--border-blue); }
+    .review-stars {
+      font-size: 13px;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .review-text {
+      font-size: 13px;
+      color: var(--silver-dim);
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .review-author {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--silver-muted);
+    }
+    .review-author span {
+      color: var(--blue);
+      margin-right: 6px;
+    }
+    .community-cta {
+      margin-top: 48px;
+      text-align: center;
+    }
+    .community-cta p {
+      font-size: 14px;
+      color: var(--silver-muted);
+      margin-bottom: 20px;
+    }
+
+    /* ─── INFO ─── */
+    #info {}
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .info-card {
+      background: var(--bg2);
+      border: 0.5px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+    .info-card:hover { border-color: var(--border-blue); }
+    .info-card-title {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-card-body {
+      font-size: 13px;
+      color: var(--silver-dim);
+      line-height: 1.7;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 0.5px solid var(--border);
+      font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row-label { color: var(--silver-muted); }
+    .info-row-val { color: var(--silver); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 48px;
+      background: var(--bg);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 40px;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.15em;
+      color: var(--silver);
+    }
+    .footer-logo span { color: var(--blue); }
+    .footer-tagline {
+      font-size: 12px;
+      color: var(--silver-muted);
+      margin-top: 6px;
+    }
+    .footer-links-group { display: flex; gap: 60px; }
+    .footer-col-title {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 12px;
+      color: var(--silver-muted);
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--blue); }
+    .footer-bottom {
+      border-top: 0.5px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 11px;
+      color: var(--silver-muted);
+      letter-spacing: 0.06em;
+    }
+    .footer-social { display: flex; gap: 16px; }
+    .footer-social a {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--silver-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-social a:hover { color: var(--blue); }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 40px 20px; min-height: auto; }
+      .hero-right { display: none; }
+      section { padding: 60px 20px; }
+      #brand { grid-template-columns: 1fr; }
+      .product-grid, .review-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      footer { padding: 40px 20px; }
+      .footer-inner { flex-direction: column; gap: 32px; }
+      .footer-links-group { flex-wrap: wrap; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">BRO<span>MAX</span></a>
+  <ul class="nav-links">
+    <li><a href="#brand">Brand Story</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#info">Info</a></li>
+  </ul>
+  <a href="#shop" class="nav-cta">Shop Now</a>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><div class="ticker-dot"></div>Cooling Technology</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Men's Performance Care</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Sensitive Zone Formula</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Sport Lifestyle</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Premium Ingredients</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>bromax.co.kr</div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><div class="ticker-dot"></div>Cooling Technology</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Men's Performance Care</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Sensitive Zone Formula</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Sport Lifestyle</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Premium Ingredients</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>bromax.co.kr</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none; padding-top:0; padding-bottom:0;">
+  <div class="hero-left fade-up">
+    <div class="hero-eyebrow">Men's Sports Care</div>
+    <h1 class="hero-title">
+      STAY<br>
+      <span class="line-accent">COOL.</span><br>
+      PERFORM.
+    </h1>
+    <p class="hero-desc">
+      남성 민감 부위 전용 쿨링 케어.<br>
+      스포츠 퍼포먼스를 위해 설계된 브랜드, BROMAX.
+    </p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn-primary">제품 보기</a>
+      <a href="#brand" class="btn-ghost">브랜드 스토리</a>
+    </div>
+  </div>
+  <div class="hero-right fade-up" style="transition-delay:0.15s;">
+    <div class="hero-visual">
+      <div class="hero-product-icon">🧊</div>
+      <div class="hero-product-tag">Cooling Formula</div>
+      <div class="hero-product-label">BROMAX</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <div class="stat-num">86%</div>
+        <div class="stat-label">Gross Margin</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">29K</div>
+        <div class="stat-label">KRW / Unit</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section id="brand">
+  <div class="fade-up">
+    <div class="section-eyebrow">Brand Story</div>
+    <h2 class="section-title">왜 BROMAX인가</h2>
+    <div class="brand-body">
+      <p>운동하는 남성이라면 누구나 느끼는 불편함이 있습니다. 시중 제품들은 이 문제를 외면해왔습니다.</p>
+      <div class="brand-highlight">
+        "민감한 부위도 퍼포먼스의 일부다.<br>BROMAX는 그 공백을 채웁니다."
+      </div>
+      <p>BROMAX는 스포츠 라이프스타일을 즐기는 남성을 위해 설계된 쿨링 케어 브랜드입니다. 운동 전·중·후, 일상 속 모든 순간에 최적의 컨디션을 유지할 수 있도록 돕습니다.</p>
+    </div>
+  </div>
+  <div class="brand-values fade-up" style="transition-delay:0.1s;">
+    <div class="value-card">
+      <div class="value-icon">❄️</div>
+      <div class="value-name">Cooling</div>
+      <div class="value-desc">지속되는 쿨링 효과로 활동 중 최적의 컨디션 유지</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🧪</div>
+      <div class="value-name">Formula</div>
+      <div class="value-desc">민감 부위에 특화된 안전하고 순한 성분 배합</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">⚡</div>
+      <div class="value-name">Performance</div>
+      <div class="value-desc">스포츠 퍼포먼스를 위해 설계된 기능성 케어</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🛡️</div>
+      <div class="value-name">Protection</div>
+      <div class="value-desc">마찰, 땀, 자극으로부터 24시간 보호</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="section-eyebrow fade-up">Shop</div>
+  <h2 class="section-title fade-up">BROMAX 라인업</h2>
+  <div class="product-grid">
+    <div class="product-card fade-up">
+      <div class="product-img" style="position:relative;">
+        <span class="product-badge">Bestseller</span>
+        🧴
+      </div>
+      <div class="product-info">
+        <div class="product-name">Cooling Care Balm</div>
+        <div class="product-sub">민감 부위 전용 쿨링 밤</div>
+        <div class="product-footer">
+          <div class="product-price">₩29,000</div>
+          <a href="#" class="product-btn">구매하기 →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-up" style="transition-delay:0.1s;">
+      <div class="product-img" style="position:relative;">
+        <span class="product-badge">New</span>
+        💧
+      </div>
+      <div class="product-info">
+        <div class="product-name">Sport Cooling Spray</div>
+        <div class="product-sub">즉각 쿨링 미스트 스프레이</div>
+        <div class="product-footer">
+          <div class="product-price">₩29,000</div>
+          <a href="#" class="product-btn">구매하기 →</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-up" style="transition-delay:0.2s;">
+      <div class="product-img" style="position:relative;">
+        <span class="product-badge">Kit</span>
+        📦
+      </div>
+      <div class="product-info">
+        <div class="product-name">Daily Care Kit</div>
+        <div class="product-sub">밤 + 스프레이 세트 구성</div>
+        <div class="product-footer">
+          <div class="product-price">₩55,000</div>
+          <a href="#" class="product-btn">구매하기 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="shop-note fade-up">
+    <div class="shop-note-icon">🛒</div>
+    <div>현재 <a href="#">스마트스토어</a>에서도 구매 가능합니다. 빠른 배송과 편리한 결제를 지원합니다.</div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="section-eyebrow fade-up">Community</div>
+  <h2 class="section-title fade-up">실제 후기</h2>
+  <div class="review-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"운동 후 항상 불편했는데 이걸 쓰고 나서 진짜 달라졌어요. 쿨링 효과가 생각보다 오래가서 놀랐습니다."</div>
+      <div class="review-author"><span>헬스</span>김*현 · 서울</div>
+    </div>
+    <div class="review-card fade-up" style="transition-delay:0.1s;">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"자전거 라이딩할 때 필수품이 됐습니다. 자극 없이 순하면서도 효과는 확실해요."</div>
+      <div class="review-author"><span>사이클링</span>이*준 · 경기</div>
+    </div>
+    <div class="review-card fade-up" style="transition-delay:0.2s;">
+      <div class="review-stars">★★★★☆</div>
+      <div class="review-text">"향이 강하지 않아서 좋고, 끈적임 없이 빠르게 흡수돼요. 이런 제품이 왜 없었나 싶었습니다."</div>
+      <div class="review-author"><span>러닝</span>박*호 · 부산</div>
+    </div>
+  </div>
+  <div class="community-cta fade-up">
+    <p>당신의 BROMAX 경험을 공유해주세요</p>
+    <a href="#" class="btn-ghost">후기 남기기</a>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <div class="section-eyebrow fade-up">Info</div>
+  <h2 class="section-title fade-up">브랜드 정보</h2>
+  <div class="info-grid">
+    <div class="info-card fade-up">
+      <div class="info-card-title">🚚 배송 안내</div>
+      <div class="info-card-body">
+        <div class="info-row"><span class="info-row-label">배송사</span><span class="info-row-val">CJ대한통운</span></div>
+        <div class="info-row"><span class="info-row-label">배송기간</span><span class="info-row-val">결제 후 1~3 영업일</span></div>
+        <div class="info-row"><span class="info-row-label">무료배송</span><span class="info-row-val">30,000원 이상</span></div>
+        <div class="info-row"><span class="info-row-label">배송비</span><span class="info-row-val">3,000원</span></div>
+      </div>
+    </div>
+    <div class="info-card fade-up" style="transition-delay:0.1s;">
+      <div class="info-card-title">🔄 교환 · 환불</div>
+      <div class="info-card-body">
+        <div class="info-row"><span class="info-row-label">교환 기간</span><span class="info-row-val">수령 후 7일 이내</span></div>
+        <div class="info-row"><span class="info-row-label">환불 기간</span><span class="info-row-val">수령 후 7일 이내</span></div>
+        <div class="info-row"><span class="info-row-label">단순 변심</span><span class="info-row-val">반송비 고객 부담</span></div>
+        <div class="info-row"><span class="info-row-label">불량품</span><span class="info-row-val">전액 환불</span></div>
+      </div>
+    </div>
+    <div class="info-card fade-up" style="transition-delay:0.2s;">
+      <div class="info-card-title">📞 고객 문의</div>
+      <div class="info-card-body">
+        <div class="info-row"><span class="info-row-label">이메일</span><span class="info-row-val">hello@bromax.co.kr</span></div>
+        <div class="info-row"><span class="info-row-label">카카오톡</span><span class="info-row-val">@bromax</span></div>
+        <div class="info-row"><span class="info-row-label">운영시간</span><span class="info-row-val">평일 10:00~18:00</span></div>
+        <div class="info-row"><span class="info-row-label">주말·공휴일</span><span class="info-row-val">휴무</span></div>
+      </div>
+    </div>
+    <div class="info-card fade-up" style="transition-delay:0.3s;">
+      <div class="info-card-title">🏢 회사 정보</div>
+      <div class="info-card-body">
+        <div class="info-row"><span class="info-row-label">브랜드명</span><span class="info-row-val">BROMAX</span></div>
+        <div class="info-row"><span class="info-row-label">사업자번호</span><span class="info-row-val">000-00-00000</span></div>
+        <div class="info-row"><span class="info-row-label">대표자</span><span class="info-row-val">대표자명</span></div>
+        <div class="info-row"><span class="info-row-label">소재지</span><span class="info-row-val">서울특별시</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">BRO<span>MAX</span></div>
+      <div class="footer-tagline">Men's Performance Care · bromax.co.kr</div>
+    </div>
+    <div class="footer-links-group">
+      <div class="footer-col">
+        <div class="footer-col-title">Navigation</div>
+        <a href="#brand">Brand Story</a>
+        <a href="#shop">Shop</a>
+        <a href="#community">Community</a>
+        <a href="#info">Info</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <a href="#">이용약관</a>
+        <a href="#">개인정보처리방침</a>
+        <a href="#">구매 안내</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 BROMAX. All rights reserved.</div>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Kakao</a>
+      <a href="#">Naver</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll fade-up animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Hero immediate reveal
+  document.querySelectorAll('.hero .fade-up').forEach(el => {
+    setTimeout(() => el.classList.add('visible'), 100);
+  });
+</script>
+</body>
+</html>
